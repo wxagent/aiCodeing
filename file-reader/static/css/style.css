@@ -1,0 +1,691 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #f5f7fa;
+    color: #1a1a2e;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    padding: 40px 0 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ===== Upload Form ===== */
+.upload-form {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: #4a90d9;
+    background: #f0f6ff;
+}
+
+.upload-icon {
+    color: #999;
+    margin-bottom: 16px;
+}
+
+.upload-area.dragover .upload-icon {
+    color: #4a90d9;
+}
+
+.upload-text {
+    color: #333;
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+.file-input {
+    display: none;
+}
+
+.file-label {
+    display: inline-block;
+    padding: 10px 28px;
+    background: #4a90d9;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.file-label:hover {
+    background: #357abd;
+}
+
+.upload-hint {
+    color: #999;
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover {
+    background: #2d2d4e;
+}
+
+/* ===== Preview Header ===== */
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    color: #4a90d9;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-icon {
+    font-size: 1.5rem;
+}
+
+.file-name {
+    font-weight: 600;
+    font-size: 1rem;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-type-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: #e8e8e8;
+    color: #666;
+}
+
+.download-link {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #1a1a2e;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.download-link:hover {
+    background: #2d2d4e;
+}
+
+/* ===== Preview Body ===== */
+.preview-body {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    min-height: 300px;
+}
+
+/* ===== Text / Code Preview ===== */
+.text-preview {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #333;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.text-preview code {
+    background: none;
+    padding: 0;
+}
+
+/* ===== Image Preview ===== */
+.image-preview {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    cursor: zoom-in;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s;
+}
+
+.image-preview img:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+
+.image-hint {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* ===== Video Preview ===== */
+.video-preview {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.video-preview video {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== DOCX Preview (Mammoth.js) ===== */
+.docx-preview {
+    padding: 0;
+    overflow: hidden;
+}
+
+.docx-toolbar {
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8e8e8;
+    text-align: right;
+}
+
+.docx-preview #docx-container {
+    padding: 24px 32px;
+    line-height: 1.7;
+    color: #24292e;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.docx-preview #docx-container h1,
+.docx-preview #docx-container h2,
+.docx-preview #docx-container h3 {
+    margin-top: 1.2em;
+    margin-bottom: 0.4em;
+    font-weight: 600;
+}
+
+.docx-preview #docx-container p {
+    margin: 0.6em 0;
+}
+
+.docx-preview #docx-container table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+}
+
+.docx-preview #docx-container table td,
+.docx-preview #docx-container table th {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+}
+
+.docx-preview #docx-container img {
+    max-width: 100%;
+    border-radius: 4px;
+}
+
+/* ===== PPTX Preview ===== */
+.pptx-preview {
+    padding: 0;
+    overflow: hidden;
+}
+
+.pptx-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8e8e8;
+    gap: 12px;
+}
+
+.pptx-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pptx-nav-btn {
+    padding: 6px 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.pptx-nav-btn:hover:not(:disabled) {
+    background: #4a90d9;
+    color: #fff;
+    border-color: #4a90d9;
+}
+
+.pptx-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pptx-page-info {
+    font-size: 0.85rem;
+    color: #666;
+    min-width: 70px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.pptx-preview #pptx-container {
+    padding: 24px;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+}
+
+.pptx-preview .slide {
+    margin: 0 auto;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    max-width: 100%;
+    background: #fff;
+    color: initial;
+}
+
+.pptx-loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.pptx-error {
+    text-align: center;
+}
+
+.pptx-error-note {
+    background: #fff3cd;
+    color: #856404;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    border: 1px solid #ffc107;
+}
+
+/* ===== PDF Preview (iframe) ===== */
+.pdf-preview {
+    padding: 0;
+    overflow: hidden;
+}
+
+.pdf-toolbar {
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8e8e8;
+    text-align: right;
+}
+
+.pdf-preview iframe {
+    width: 100%;
+    height: 80vh;
+    border: none;
+    border-radius: 0 0 8px 8px;
+}
+
+/* ===== HTML Preview (iframe) ===== */
+.html-preview {
+    padding: 0;
+    overflow: hidden;
+}
+
+.html-toolbar {
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8e8e8;
+    text-align: right;
+}
+
+.html-open-link {
+    color: #4a90d9;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.html-open-link:hover {
+    text-decoration: underline;
+}
+
+.html-preview iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+    border-radius: 0 0 8px 8px;
+}
+
+/* ===== Archive Preview (zip/jar) ===== */
+.archive-preview {
+    padding: 10px 0;
+}
+
+.archive-meta {
+    padding: 10px 16px;
+    background: #f0f6ff;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.archive-tree {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: "SF Mono", "Consolas", monospace;
+    font-size: 0.85rem;
+}
+
+.archive-tree li {
+    padding: 4px 16px 4px 0;
+    border-bottom: 1px solid #f5f5f5;
+    line-height: 1.8;
+    white-space: nowrap;
+}
+
+.archive-link {
+    color: #1a1a2e;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.archive-link:hover {
+    color: #4a90d9;
+    text-decoration: underline;
+}
+
+.archive-tree li:last-child {
+    border-bottom: none;
+}
+
+.archive-dir {
+    color: #4a90d9;
+    font-weight: 500;
+}
+
+.archive-size {
+    color: #999;
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+.archive-ratio {
+    color: #bbb;
+    font-size: 0.78rem;
+}
+
+/* ===== Markdown Preview ===== */
+.markdown-preview {
+    line-height: 1.8;
+    color: #24292e;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    line-height: 1.25;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.3em;
+}
+
+.markdown-preview h1 { font-size: 1.8rem; }
+.markdown-preview h2 { font-size: 1.5rem; }
+.markdown-preview h3 { font-size: 1.25rem; }
+
+.markdown-preview p {
+    margin: 0.8em 0;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+    padding-left: 2em;
+    margin: 0.5em 0;
+}
+
+.markdown-preview li {
+    margin: 0.3em 0;
+}
+
+.markdown-preview blockquote {
+    border-left: 4px solid #4a90d9;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+    color: #555;
+    background: #f8f9fa;
+    border-radius: 0 6px 6px 0;
+}
+
+.markdown-preview code {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: "SF Mono", "Consolas", monospace;
+}
+
+.markdown-preview pre {
+    background: #f6f8fa;
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 1em 0;
+}
+
+.markdown-preview pre code {
+    background: none;
+    padding: 0;
+}
+
+.markdown-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+    border: 1px solid #dfe2e5;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.markdown-preview th {
+    background: #f6f8fa;
+    font-weight: 600;
+}
+
+.markdown-preview img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+.markdown-preview a {
+    color: #4a90d9;
+    text-decoration: none;
+}
+
+.markdown-preview a:hover {
+    text-decoration: underline;
+}
+
+.markdown-preview hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 2em 0;
+}
+
+/* ===== Excel Preview ===== */
+.excel-preview {
+    overflow-x: auto;
+}
+
+.excel-preview h3 {
+    font-size: 1rem;
+    color: #333;
+    margin: 1em 0 0.5em;
+    font-weight: 600;
+}
+
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1em;
+    font-size: 0.9rem;
+}
+
+.excel-table th {
+    background: #f0f4ff;
+    border: 1px solid #d0d7de;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.excel-table td {
+    border: 1px solid #d0d7de;
+    padding: 6px 12px;
+    text-align: left;
+}
+
+.excel-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.excel-table tr:hover {
+    background: #eef4ff;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .preview-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .file-name {
+        max-width: 180px;
+    }
+
+    .preview-body {
+        padding: 16px;
+    }
+
+    .html-preview iframe {
+        height: 50vh;
+    }
+
+    .archive-tree li {
+        white-space: normal;
+        word-break: break-all;
+    }
+}

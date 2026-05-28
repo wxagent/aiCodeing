@@ -1,0 +1,9 @@
+# 排除上传文件目录下的所有内容，但保留目录本身
+file-reader/uploads/*
+!file-reader/uploads/.gitkeep
+
+# Go 编译缓存
+file-reader/gocache/
+
+# Claude 配置
+.claude/

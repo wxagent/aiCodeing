@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 文件预览系统</h1>
+            <p class="subtitle">支持 Markdown / DOCX / PPTX / Excel / PDF / 图片 / 视频 / 代码 / 压缩包等格式</p>
+        </header>
+
+        <main>
+            <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">点击选择文件 或 拖拽文件到此处</p>
+                    <input type="file" name="file" id="fileInput" class="file-input">
+                    <label for="fileInput" class="file-label">选择文件</label>
+                    <p class="upload-hint" id="fileName">支持 Markdown / Office / PDF / 图片 / 视频 / 压缩包 / 100+ 编程语言代码高亮预览等</p>
+                </div>
+                <button type="submit" class="submit-btn">上传并预览</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>基于 Gin + Goldmark + Excelize 构建 · 纯 Go 实现</p>
+        </footer>
+    </div>
+
+    <script>
+        // 拖拽上传
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                fileName.textContent = '已选择: ' + e.dataTransfer.files[0].name;
+            }
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                fileName.textContent = '已选择: ' + fileInput.files[0].name;
+            }
+        });
+    </script>
+</body>
+</html>
